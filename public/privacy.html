@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Munafa Mitra</title>
+  <meta name="description" content="How Munafa Mitra handles shop data: merchant email and OTP verification, isolated per-shop database storage, camera permission used only for local barcode scanning, UPI and billing records, WhatsApp receipts and your deletion rights." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#14192e" />
+  <link rel="canonical" href="https://munafamitra.example.com/privacy.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/legal.css" />
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="ambient-ring ring-1" aria-hidden="true"></div>
+  <div class="ambient-ring ring-2" aria-hidden="true"></div>
+
+  <div class="legal-page">
+    <div class="legal-topbar">
+      <a class="legal-brand" href="/">
+        <img src="/favicon.svg" alt="Munafa Mitra logo" />
+        <span class="font-gear">Munafa Mitra</span>
+      </a>
+      <a class="btn btn-ghost btn-sm" href="/">&larr; Back to Home</a>
+    </div>
+
+    <article class="frost-card legal-card">
+      <h1 class="font-gear">Privacy Policy</h1>
+      <p class="legal-updated">Last updated: 12 December 2026</p>
+      <p class="legal-intro">
+        Munafa Mitra is a billing, barcode POS and udhaar khata app for Indian kirana and retail shops. This policy explains
+        exactly what we store when you create a shop account, bill a customer, scan a barcode or send a WhatsApp receipt, and
+        the choices you have over that data.
+      </p>
+
+      <h2>1. Who we are</h2>
+      <p>
+        Munafa Mitra ("the App", "we", "us") is operated as an independent software product for Indian retail merchants. For any
+        privacy request you can reach us on WhatsApp at <strong>+14052559594</strong>, on Telegram at
+        <strong>@dr_nginx</strong>, or on Instagram at <strong>@mr_lulacoder</strong>.
+      </p>
+
+      <h2>2. Information we collect</h2>
+
+      <h3>2.1 Shop account and email verification</h3>
+      <ul>
+        <li><strong>Shop name, merchant email address and Shop PIN</strong> — provided by you at sign-up and stored in your shop profile record so you can sign in again.</li>
+        <li><strong>6-digit email OTP</strong> — generated on our server and sent to your email through our email provider. OTPs are kept in server memory only, expire in 5 minutes for sign-up and 10 minutes for a PIN reset, and are never written to your database.</li>
+        <li><strong>Verification status and sign-in attempt counters</strong> — used to enforce the 5-wrong-attempt / 5-hour account lock and to clear it after a successful sign-in.</li>
+      </ul>
+
+      <h3>2.2 Your shop workspace data</h3>
+      <p>
+        Everything you enter while running the shop is stored for you: item names, barcodes, cost price, selling price, stock and
+        sold quantity; bills containing bill number, date, customer name (for udhaar bills), payment mode (Cash / UPI / Udhaar),
+        status, total, profit and the billed line items.
+      </p>
+
+      <h3>2.3 Isolated per-shop storage</h3>
+      <p>
+        Each verified merchant email gets its <strong>own separate database</strong> (named from a normalised form of that email
+        address). Your items and bills are never written into another shop's database, and no merchant can query another
+        merchant's workspace. The only shared collection is a public barcode catalogue that stores just the barcode, product name
+        and category — it contains no shop identity, prices or customer information.
+      </p>
+
+      <h3>2.4 Camera permission — barcode scanning only</h3>
+      <p>
+        Camera access is requested only when you open the Scan tab. The live camera feed is decoded <strong>on your own
+        device</strong> (using the browser's BarcodeDetector where available, otherwise the html5-qrcode library) to read the
+        barcode digits. <strong>Video frames, photos and camera streams are never uploaded to our servers or stored anywhere.</strong>
+        The Photo option reads an image you pick, on the device, and the file is not sent to us. You can revoke camera permission at
+        any time in your browser settings; typing the barcode or using the Loose picker keeps working.
+      </p>
+
+      <h3>2.5 UPI, billing and payment records</h3>
+      <ul>
+        <li>Your <strong>Shop UPI ID</strong> (for example <em>shopname@okaxis</em>) is saved in your browser's local storage on your own device so the QR can be generated quickly.</li>
+        <li>The UPI QR image is created from a standard UPI payment link containing the UPI ID, shop name and bill amount. <strong>We never receive, process, hold or verify money</strong>, and we never ask for or store UPI PINs, card numbers, bank account numbers or bank passwords.</li>
+        <li>Bill records (mode, amount, status) are saved in your shop's database as your own book-keeping record. Marking a UPI bill as received is a manual action performed by you.</li>
+      </ul>
+
+      <h3>2.6 WhatsApp receipts and customer numbers</h3>
+      <p>
+        When you send a receipt, the customer's mobile number is typed into the app on your device, used to build a WhatsApp chat
+        link or the phone's native share sheet, and then discarded. <strong>We do not store customer phone numbers on our
+        servers.</strong> The receipt PDF is generated on your device and shared by you through WhatsApp.
+      </p>
+
+      <h3>2.7 Session, cookies and local storage</h3>
+      <p>
+        If you sign in, we keep your email and Shop PIN in your browser's local storage and in a first-party cookie (about 30
+        days) so "Remember me" can restore your workspace. No advertising or analytics cookies are used. Signing out clears both,
+        and clearing site data in your browser removes them completely.
+      </p>
+
+      <h3>2.8 Technical logs</h3>
+      <p>
+        Our server may log error messages and request metadata (such as timestamps and endpoint paths) to keep the service
+        running and to debug failures. These logs are operational and are not used to build advertising profiles.
+      </p>
+
+      <h2>3. Third-party services</h2>
+      <ul>
+        <li><strong>Email delivery provider (Gmail SMTP via Nodemailer)</strong> — receives your email address and the OTP so the verification mail can be delivered.</li>
+        <li><strong>Open Food Facts</strong> — when an unknown barcode is scanned, the barcode number may be sent to look up a product name.</li>
+        <li><strong>Google Books API</strong> — used the same way for ISBN-style barcodes.</li>
+        <li><strong>QR image service (api.qrserver.com)</strong> — receives the UPI payment link (UPI ID, shop name, amount) to render the QR image.</li>
+        <li><strong>Google Fonts and public CDNs (unpkg, jsDelivr)</strong> — serve fonts and client libraries; they receive standard request data such as your IP address.</li>
+        <li><strong>WhatsApp</strong> — when you choose to share a receipt, your message leaves our app and is governed by WhatsApp's own privacy policy.</li>
+      </ul>
+      <p>We do not sell your data, and we do not share your shop's billing records with advertisers or data brokers.</p>
+
+      <h2>4. How we use your information</h2>
+      <ul>
+        <li>To verify that you own the merchant email and to protect the account with OTP and Shop PIN sign-in.</li>
+        <li>To store and display your stock, bills, khata and profit reports inside your own workspace.</li>
+        <li>To enforce abuse protection such as blocking disposable email domains and applying the 5-attempt lockout.</li>
+        <li>To respond to support requests and to fix errors.</li>
+        <li>To comply with applicable Indian law where we are legally required to do so.</li>
+      </ul>
+
+      <h2>5. Security</h2>
+      <p>
+        Access to a workspace requires a verified email plus the Shop PIN, wrong PIN attempts trigger a lockout, and every shop's
+        data sits in its own database. Your Shop PIN is stored with your shop profile record so that sign-in can be validated, so
+        please use a PIN you do not reuse for banking or email. No online service can promise absolute security; if you believe
+        your account is compromised, contact us immediately.
+      </p>
+
+      <h2>6. Data retention and deletion</h2>
+      <ul>
+        <li>Shop profile, items and bills stay until you delete them or ask us to delete the account.</li>
+        <li><strong>Reset Shop Data</strong> in the Profile tab permanently removes your items and bills from your shop's database. This cannot be undone.</li>
+        <li>Pending OTPs disappear automatically when they expire or when the server restarts.</li>
+        <li>To delete your whole account and shop database, message us from your registered email on WhatsApp or Telegram and we will action the request.</li>
+      </ul>
+
+      <h2>7. Your rights</h2>
+      <p>
+        Subject to the Digital Personal Data Protection Act, 2023 and other applicable Indian law, you may request access to the
+        personal data we hold about you, ask us to correct it, ask us to erase it, or withdraw consent for future processing. You
+        can already review and correct most data inside the app (Profile tab, inventory list, bill history), and withdraw camera
+        permission from your browser at any time.
+      </p>
+
+      <h2>8. Children</h2>
+      <p>
+        Munafa Mitra is a business tool for shop owners and is not intended for anyone under 18. We do not knowingly collect data
+        from children.
+      </p>
+
+      <h2>9. Where data is processed</h2>
+      <p>
+        Our application server, database and email delivery may be hosted with service providers located in or outside India. By
+        using the app you understand that your shop data may be processed on those providers' infrastructure, under their
+        security safeguards.
+      </p>
+
+      <h2>10. Changes to this policy</h2>
+      <p>
+        If the way we handle data changes, we will update this page and the "Last updated" date above. Continued use of the app
+        after a change means you accept the revised policy.
+      </p>
+
+      <h2>11. Governing law and jurisdiction</h2>
+      <p>
+        This policy is governed by the laws of India, and any dispute relating to privacy or data handling is subject to the
+        exclusive jurisdiction of the courts of competent jurisdiction in India.
+      </p>
+
+      <h2>12. Contact us</h2>
+      <p>
+        WhatsApp: <strong>+14052559594</strong> &middot; Telegram: <strong>@dr_nginx</strong> &middot; Instagram:
+        <strong>@mr_lulacoder</strong>. Please write from your registered merchant email so we can verify the account before acting
+        on a deletion request.
+      </p>
+    </article>
+
+    <footer class="legal-footer">
+      <span>&copy; 2026 Munafa Mitra — Smart Kirana Billing &amp; Khata</span>
+      <nav aria-label="Legal and navigation">
+        <a href="/">Back to Home</a>
+        <a href="/privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

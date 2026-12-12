@@ -1,0 +1,22 @@
+<header class="glass-nav">
+  <a href="#top" class="brand">
+    <img src="/favicon.svg" alt="Munafa Mitra Logo" class="brand-logo" />
+    <span class="font-gear">Munafa Mitra</span>
+  </a>
+
+  <nav class="nav-links" id="public-nav-links" aria-label="Primary">
+    <a href="#top"><svg class="nav-ic"><use href="#ic-home" /></svg><span>Overview</span></a>
+    <a href="#features"><svg class="nav-ic"><use href="#ic-grid" /></svg><span>Features</span></a>
+    <a href="#contacts"><svg class="nav-ic"><use href="#ic-phone" /></svg><span>Contacts</span></a>
+  </nav>
+
+  <div style="display:flex; align-items:center; gap:8px;">
+    <span class="pill hidden" id="db-pill">
+      <svg class="icon"><use href="#ic-db" /></svg>
+      <span id="db-pill-text">Vault</span>
+    </span>
+    <button class="btn btn-sm btn-ghost nav-pill-btn" id="nav-signin-btn" onclick="openAuthModal('signin')">Sign In</button>
+    <button class="btn btn-sm btn-primary nav-pill-btn" id="nav-signup-btn" onclick="openAuthModal('signup')">Sign Up</button>
+    <button class="btn btn-sm btn-ghost nav-pill-btn hidden" id="nav-logout-btn" onclick="logoutUser()">Logout</button>
+  </div>
+</header>

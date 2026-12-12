@@ -1,0 +1,35 @@
+/* Legal pages (privacy.html / terms.html) — dark liquid-glass theme built on base.css */
+
+.legal-page { max-width: 880px; margin: 0 auto; padding: 112px 20px 64px; }
+
+.legal-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+.legal-brand { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; text-decoration: none; font-size: 1.2rem; font-weight: 700; }
+.legal-brand img { width: 30px; height: 30px; border-radius: 50%; display: block; }
+.legal-brand:hover { color: #fde68a; }
+
+.legal-card { padding: 26px 26px 30px; }
+.legal-card h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 6px; color: #ffffff; }
+.legal-updated { font-size: 0.78rem; color: var(--muted); margin-bottom: 16px; }
+.legal-intro { font-size: 0.94rem; line-height: 1.7; color: var(--muted); margin-bottom: 6px; }
+
+.legal-card h2 { font-size: 1.06rem; margin: 24px 0 8px; color: #fde68a; }
+.legal-card h3 { font-size: 0.94rem; margin: 16px 0 6px; color: #ffffff; }
+.legal-card p { font-size: 0.9rem; line-height: 1.72; color: rgba(241, 245, 249, 0.82); margin-bottom: 10px; }
+.legal-card ul { margin: 4px 0 12px 20px; }
+.legal-card li { font-size: 0.9rem; line-height: 1.7; color: rgba(241, 245, 249, 0.82); margin-bottom: 6px; }
+.legal-card strong { color: #ffffff; }
+.legal-card a { color: #fbbf24; text-decoration: none; }
+.legal-card a:hover { text-decoration: underline; }
+
+.legal-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 20px; font-size: 0.8rem; color: var(--muted); }
+.legal-footer nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.legal-footer a { color: #fde68a; text-decoration: none; }
+.legal-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 680px) {
+  .legal-page { padding: 92px 14px 44px; }
+  .legal-card { padding: 20px 16px 24px; }
+  .legal-card h1 { font-size: 1.6rem; }
+  .legal-footer { flex-direction: column; align-items: flex-start; }
+}

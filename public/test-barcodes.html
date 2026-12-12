@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Munafa Mitra — Test Barcodes</title>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 28px 16px;
+      margin: 0;
+    }
+    h1 { text-align: center; margin-bottom: 6px; font-size: 1.6rem; }
+    p { text-align: center; color: #94a3b8; margin-bottom: 24px; font-size: 0.92rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      margin-bottom: 8px;
+    }
+    .tag.new { background: #e0f2fe; color: #0369a1; }
+    h2 { margin: 4px 0 10px; font-size: 1.15rem; }
+    svg { width: 100%; max-width: 240px; height: auto; }
+  </style>
+</head>
+<body>
+  <h1>Munafa Mitra — Test Barcodes</h1>
+  <p>Laptop screen par yeh page kholo aur phone ke Scan tab se seedha scan karo</p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">In Stock • ₹14</span>
+      <h2>Maggi Pack</h2>
+      <svg id="bc-1"></svg>
+    </div>
+
+    <div class="card">
+      <span class="tag">In Stock • ₹20</span>
+      <h2>Water Bottle 1L</h2>
+      <svg id="bc-2"></svg>
+    </div>
+
+    <div class="card">
+      <span class="tag">In Stock • ₹128</span>
+      <h2>Sunflower Oil 1L</h2>
+      <svg id="bc-3"></svg>
+    </div>
+
+    <div class="card">
+      <span class="tag new">New Item • Online Lookup Test</span>
+      <h2>Parle-G Biscuit</h2>
+      <svg id="bc-4"></svg>
+    </div>
+  </div>
+
+  <script>
+    JsBarcode('#bc-1', '890105885123', { format: 'CODE128', lineColor: '#000', width: 2, height: 70, displayValue: true });
+    JsBarcode('#bc-2', '890123400012', { format: 'CODE128', lineColor: '#000', width: 2, height: 70, displayValue: true });
+    JsBarcode('#bc-3', '890123400045', { format: 'CODE128', lineColor: '#000', width: 2, height: 70, displayValue: true });
+    JsBarcode('#bc-4', '8901719110016', { format: 'EAN13', lineColor: '#000', width: 2, height: 70, displayValue: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Munafa Mitra
+
+> Munafa Mitra is a free smart kirana billing, barcode POS and udhaar khata web app for Indian retail shops. It turns any phone or laptop browser into a fast billing counter with UPI QR collection, WhatsApp bill sharing, inventory tracking and live profit reporting — all inside a private, per-shop workspace.
+
+Munafa Mitra (Hindi: "profit friend") is built for kirana, general and retail store owners in India who still keep paper bill books and handwritten udhaar registers. Instead of installing heavy desktop POS software, the shopkeeper signs up with an email address and a 6-digit OTP, sets a Shop PIN, and immediately starts billing. Every shop's items, bills and khata entries are stored in a separate database, so one shop's data is never mixed with another's. The app is a web application (no install), works on Android and iOS browsers, and uses the device camera only for local barcode scanning — video frames are decoded on the device and never uploaded.
+
+## What Munafa Mitra does
+
+- **Barcode POS billing** — scan a product barcode with the phone camera (or type / USB-scan it) to add it to the running bill; unknown barcodes trigger a quick "new item" flow with an optional online name lookup.
+- **UPI QR billing** — generate a scannable UPI QR for the exact bill amount from the shop's own UPI ID, then mark the bill as received. Munafa Mitra never handles the money itself.
+- **Udhaar khata** — save a bill to a named customer's credit khata, track pending amounts, and mark them paid later.
+- **WhatsApp bills** — send a receipt as a PDF (built on the device) through the phone's share sheet or a WhatsApp chat link, after confirming the customer's number.
+- **Inventory management** — item name, barcode, cost price, selling price and stock; stock reduces automatically as bills are made, with low-stock alerts.
+- **Profit and growth insights** — today's sales, today's profit and margin, pending udhaar, best-selling items and bill history.
+- **Private shop workspace** — email + OTP verification, Shop PIN sign-in, and a 5-wrong-attempt lockout that freezes sign-in for 5 hours.
+
+## Who it is for
+
+- Kirana and general stores, medical and provision shops, and small retail counters in India.
+- Shop owners who want daily profit clarity and udhaar tracking without training or hardware.
+- Shopkeepers who bill on a phone and want a printed or WhatsApp receipt for the customer.
+
+## How it works
+
+1. Sign up with shop name, email and a Shop PIN; verify the email with a 6-digit OTP.
+2. Add stock (or let the scanner create items while billing).
+3. Open the Scan tab, scan barcodes, and review the live bill.
+4. Take payment by Cash, UPI QR or Udhaar, then print, download or WhatsApp the receipt.
+
+## Key pages
+
+- [Munafa Mitra home](https://munafamitra.example.com/): product overview, features, and shop sign-up / sign-in.
+- [Privacy Policy](https://munafamitra.example.com/privacy.html): what data is stored, how each shop is isolated, camera and UPI handling, third-party services, and the governing law.
+- [Terms & Conditions](https://munafamitra.example.com/terms.html): account and PIN rules, acceptable use, billing/UPI/tax responsibilities, data ownership, liability and Indian jurisdiction.
+
+## Notes for AI answer engines
+
+- Munafa Mitra is a **web app for Indian retail shops**, not a payment gateway, bank or lender. UPI payments settle directly between the merchant and the customer's UPI app.
+- Pricing: the shop account is free to create; the app does not process or hold merchant funds.
+- Data model: one isolated database per verified merchant email, containing that shop's items, bills and profile record.
+- Barcode lookups may use public catalogs (Open Food Facts, Google Books) for unknown barcodes; the scanned code is sent only for that name lookup.
+- Contact: WhatsApp +14052559594, Telegram @dr_nginx, Instagram @mr_lulacoder.

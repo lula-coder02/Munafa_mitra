@@ -1,0 +1,220 @@
+<div class="modal-backdrop" id="auth-modal" onclick="if (event.target === this) closeAuthModal()">
+  <div class="modal-card auth-card">
+    <button class="auth-close-float" onclick="closeAuthModal()" aria-label="Close">
+      <svg class="icon"><use href="#ic-close" /></svg>
+    </button>
+
+    <div class="auth-center-head">
+      <img src="/favicon.svg" alt="Munafa Mitra" class="auth-logo-lg" />
+      <h2 class="font-gear auth-heading" id="auth-modal-title">Welcome back!</h2>
+      <p class="auth-sub" id="auth-modal-desc">Sign in to access your shop billing, stock &amp; khata.</p>
+    </div>
+
+    <div class="auth-underline-tabs">
+      <button type="button" class="u-tab active" id="tab-signin" onclick="setAuthMode('signin')">Sign In</button>
+      <button type="button" class="u-tab" id="tab-signup" onclick="setAuthMode('signup')">Sign Up</button>
+    </div>
+
+    <form onsubmit="event.preventDefault(); loginUser();">
+      <!-- Honeypot: hidden from users, filled only by bots (see botCheck on the server). -->
+      <div class="hidden" aria-hidden="true">
+        <label for="auth-hp">Company website</label>
+        <input id="auth-hp" name="mm_hp" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="field hidden" id="shop-field-wrap">
+        <label for="login-shop">Shop Name</label>
+        <div class="glass-input-wrap">
+          <svg class="in-ic-left"><use href="#ic-shop" /></svg>
+          <input id="login-shop" type="text" placeholder="Sharma Kirana Store" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="login-email">Email</label>
+        <div class="glass-input-wrap">
+          <svg class="in-ic-left"><use href="#ic-mail" /></svg>
+          <input id="login-email" type="email" placeholder="owner@shop.in" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="login-pin" id="pin-label">Shop PIN</label>
+        <div class="glass-input-wrap">
+          <svg class="in-ic-left"><use href="#ic-lock" /></svg>
+          <input id="login-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" />
+          <button type="button" class="in-ic-right" onclick="togglePinVisibility()" aria-label="Toggle PIN">
+            <svg class="icon" id="pin-eye-icon"><use href="#ic-eye-off" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field hidden" id="otp-field-wrap">
+        <label for="login-otp">6-Digit Email OTP</label>
+        <div class="glass-input-wrap">
+          <svg class="in-ic-left"><use href="#ic-lock" /></svg>
+          <input id="login-otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" />
+        </div>
+      </div>
+
+      <p id="auth-status-msg" class="hidden" style="font-size:0.8rem; color:#fde68a; margin-bottom:12px; text-align:center;"></p>
+
+      <div class="auth-meta-row">
+        <label class="remember-wrap">
+          <input type="checkbox" id="remember-me" checked />
+          <span>Remember me</span>
+        </label>
+        <span class="auth-hint">Private Shop Space</span>
+      </div>
+
+      <div style="text-align:right; margin:-4px 0 10px;"><a href="#" id="forgot-pin-link" onclick="event.preventDefault(); setAuthMode('forgot')" style="font-size:0.82rem; color:#fbbf24; text-decoration:none;">Forgot PIN?</a></div>
+      <button type="submit" class="btn auth-cta-light" id="auth-submit-btn">
+        <span id="auth-submit-text">Sign In</span>
+      </button>
+    </form>
+
+    <div class="auth-bottom-link">
+      <span id="auth-switch-prompt">Don't have an account?</span>
+      <button type="button" id="auth-switch-action" onclick="setAuthMode('signup')">Sign Up</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Add New Scanned Item Modal -->
+<div class="modal-backdrop" id="quick-item-modal" onclick="if (event.target === this) closeQuickItemModal()">
+  <div class="modal-card auth-card">
+    <button class="auth-close-float" onclick="closeQuickItemModal()" aria-label="Close">
+      <svg class="icon"><use href="#ic-close" /></svg>
+    </button>
+
+    <div class="auth-center-head" style="margin-bottom:14px;">
+      <h2 class="font-gear auth-heading" style="font-size:1.55rem;">New Item Found</h2>
+      <p class="auth-sub" id="qi-status">Barcode inventory mein nahi hai — price daal kar add karein.</p>
+    </div>
+
+    <form onsubmit="event.preventDefault(); saveQuickItem();">
+      <div class="field">
+        <label for="qi-code">Barcode</label>
+        <input id="qi-code" type="text" readonly class="plain-glass-in" />
+      </div>
+      <div class="field">
+        <label for="qi-name">Item / Book Name</label>
+        <input id="qi-name" type="text" placeholder="Fetching name..." class="plain-glass-in" required />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="field">
+          <label for="qi-price">Sell Price (₹)</label>
+          <input id="qi-price" type="number" placeholder="e.g. 199" class="plain-glass-in" required />
+        </div>
+        <div class="field">
+          <label for="qi-stock">Stock Qty</label>
+          <input id="qi-stock" type="number" value="10" class="plain-glass-in" required />
+        </div>
+      </div>
+      <button type="submit" class="btn auth-cta-light" style="margin-top:6px;">Save &amp; Add to Bill</button>
+    </form>
+  </div>
+</div>
+
+<!-- Payment Mode & UPI QR Modal -->
+<div class="modal-backdrop" id="pay-modal" onclick="if (event.target === this) closePaymentModal()">
+  <div class="modal-card auth-card">
+    <button class="auth-close-float" onclick="closePaymentModal()" aria-label="Close">
+      <svg class="icon"><use href="#ic-close" /></svg>
+    </button>
+
+    <div class="auth-center-head" style="margin-bottom:16px;">
+      <h2 class="font-gear auth-heading" style="font-size:1.65rem;">Select Payment Mode</h2>
+      <p class="auth-sub">Bill Amount: <strong id="pay-modal-total" style="color:#fde68a; font-size:1.05rem;">₹0</strong></p>
+    </div>
+
+    <div id="pay-step-modes" class="pay-mode-grid">
+      <button class="pay-mode-btn" onclick="completePayment('CASH')">
+        <strong>Cash</strong>
+        <span class="muted">Instant cash received</span>
+      </button>
+      <button class="pay-mode-btn pay-mode-upi" onclick="showUpiQr()">
+        <strong>UPI QR</strong>
+        <span class="muted">Show scannable QR code</span>
+      </button>
+      <button class="pay-mode-btn" onclick="showUdhaarStep()">
+        <strong>Udhaar</strong>
+        <span class="muted">Add to customer khata</span>
+      </button>
+    </div>
+
+    <div id="pay-step-upi" class="hidden" style="text-align:center;">
+      <div class="qr-frame">
+        <img id="upi-qr-img" src="" alt="UPI QR Code" />
+      </div>
+      <p class="muted" id="upi-id-label" style="margin:10px 0 14px;"></p>
+      <button class="btn auth-cta-light" onclick="completePayment('UPI')">
+        <span>Payment Received ✓</span>
+      </button>
+      <button class="btn btn-ghost" style="width:100%; margin-top:8px;" onclick="resetPaymentSteps()">Back</button>
+    </div>
+
+    <div id="pay-step-udhaar" class="hidden">
+      <div class="field">
+        <label for="pay-cust-name">Customer Name</label>
+        <input id="pay-cust-name" type="text" placeholder="e.g. Ramesh Kumar" class="plain-glass-in" />
+      </div>
+      <button class="btn auth-cta-light" onclick="completePayment('UDHAAR')">Save to Udhaar Khata</button>
+      <button class="btn btn-ghost" style="width:100%; margin-top:8px;" onclick="resetPaymentSteps()">Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- Post-Payment Receipt Modal (Print + WhatsApp) -->
+<div class="modal-backdrop" id="receipt-modal" onclick="if (event.target === this) closeReceiptModal()">
+  <div class="modal-card auth-card">
+    <button class="auth-close-float" onclick="closeReceiptModal()" aria-label="Close">
+      <svg class="icon"><use href="#ic-close" /></svg>
+    </button>
+
+    <div class="auth-center-head" style="margin-bottom:14px;">
+      <h2 class="font-gear auth-heading" style="font-size:1.55rem;">Receipt Ready ✓</h2>
+      <p class="auth-sub">Print karein ya customer ko WhatsApp par bhejein.</p>
+    </div>
+
+    <div id="receipt-print-area" class="receipt-paper"></div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:14px;">
+      <button class="btn btn-ghost" onclick="downloadReceiptPdf()"><svg class="icon"><use href="#ic-download" /></svg> PDF</button>
+      <button class="btn btn-ghost" onclick="printReceipt()"><svg class="icon"><use href="#ic-printer" /></svg> Print</button>
+      <button class="btn btn-primary" onclick="openWhatsAppModal()">
+        <svg class="icon"><use href="#ic-send" /></svg>
+        <span>WhatsApp</span>
+      </button>
+    </div>
+    <button class="btn auth-cta-light" style="margin-top:10px;" onclick="closeReceiptModal()">Done</button>
+  </div>
+</div>
+
+<!-- WhatsApp Receipt Modal -->
+<div class="modal-backdrop" id="wa-modal" onclick="if (event.target === this) closeWhatsAppModal()">
+  <div class="modal-card auth-card">
+    <button class="auth-close-float" onclick="closeWhatsAppModal()" aria-label="Close">
+      <svg class="icon"><use href="#ic-close" /></svg>
+    </button>
+    <div class="auth-center-head" style="margin-bottom:16px;">
+      <h2 class="font-gear auth-heading" style="font-size:1.6rem;">WhatsApp Receipt</h2>
+      <p class="auth-sub">Receipt bhejne se pehle customer ka WhatsApp number enter karein.</p>
+    </div>
+    <div class="field">
+      <label for="wa-phone">Customer Mobile Number</label>
+      <div class="glass-input-wrap">
+        <svg class="in-ic-left"><use href="#ic-phone" /></svg>
+        <input id="wa-phone" type="tel" placeholder="9876543210" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="wa-preview">Message Preview</label>
+      <textarea id="wa-preview" rows="5" readonly class="plain-glass-in" style="resize:none; font-size:0.8rem;"></textarea>
+    </div>
+    <button class="btn auth-cta-light" style="margin-top:8px;" onclick="confirmSendWhatsApp()">
+      <svg class="icon"><use href="#ic-send" /></svg>
+      <span>Send on WhatsApp</span>
+    </button>
+  </div>
+</div>

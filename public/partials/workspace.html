@@ -1,0 +1,174 @@
+<div id="workspace-view" class="container ws-app hidden">
+  <!-- TAB 1: HOME (Today's Earning + Stock & Quick Add) -->
+  <section id="tab-home">
+    <div class="ws-header">
+      <div>
+        <h1 class="font-gear" id="ws-shop-title" style="font-size:1.85rem;">Shop</h1>
+        <p class="muted" id="ws-user-meta"></p>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="switchTab('scan')">
+        <svg class="icon"><use href="#ic-scan" /></svg>
+        <span>Quick Scan</span>
+      </button>
+    </div>
+
+    <div class="bento-4 ws-stats">
+      <div class="frost-card">
+        <div class="muted">Today's Earning</div>
+        <div class="stat-val" id="stat-sales">₹0</div>
+        <div class="stat-sub" id="stat-bills">0 bills today</div>
+      </div>
+      <div class="frost-card">
+        <div class="muted">Today's Profit</div>
+        <div class="stat-val" style="color:#fbbf24;" id="stat-profit">₹0</div>
+        <div class="stat-sub" id="stat-margin">0% margin</div>
+      </div>
+      <div class="frost-card">
+        <div class="muted">Pending Udhaar</div>
+        <div class="stat-val" style="color:#fb7185;" id="stat-udhaar">₹0</div>
+        <div class="stat-sub" id="stat-udhaar-count">0 pending</div>
+      </div>
+      <div class="frost-card">
+        <div class="muted">Low Stock</div>
+        <div class="stat-val" style="color:#38bdf8;" id="stat-low-stock">0</div>
+        <div class="stat-sub">Items ≤ 5 qty</div>
+      </div>
+    </div>
+
+    <div class="bento-2" style="margin-top:16px;">
+      <div class="frost-card">
+        <h2 class="font-gear" style="margin-bottom:12px;">Add / Update Stock</h2>
+        <div class="field"><label>Item Name</label><input id="it-name" type="text" placeholder="e.g. Maggi Pack" /></div>
+        <div class="field"><label>Barcode</label><input id="it-code" type="text" placeholder="Scan or type barcode" /></div>
+        <div class="bento-3">
+          <div class="field"><label>Cost (₹)</label><input id="it-cost" type="number" placeholder="11" /></div>
+          <div class="field"><label>Sell Price (₹)</label><input id="it-price" type="number" placeholder="15" /></div>
+          <div class="field"><label>Stock</label><input id="it-stock" type="number" placeholder="20" /></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="addInventoryItem()">Save Item</button>
+      </div>
+
+      <div class="frost-card">
+        <h2 class="font-gear" style="margin-bottom:12px;">Inventory Stock</h2>
+        <div id="inventory-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: GROWTH (Top Selling + Profit Insights) -->
+  <section id="tab-growth" class="hidden">
+    <h2 class="font-gear" style="font-size:1.7rem; margin-bottom:14px;">Growth &amp; Top Selling</h2>
+    <div class="bento-2">
+      <div class="frost-card">
+        <h3 style="margin-bottom:12px;">Best Selling Items</h3>
+        <div id="top-items-list"></div>
+      </div>
+      <div class="frost-card">
+        <h3 style="margin-bottom:12px;">Pending Udhaar Khata</h3>
+        <div id="udhaar-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SCAN (Split-Screen Camera + Live Bill + Proceed to Pay) -->
+  <section id="tab-scan" class="hidden">
+    <div class="scan-split-card frost-card">
+      <div class="scan-top-bar">
+        <span class="font-gear" style="font-size:1.25rem;">Scan Barcode</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm btn-ghost" onclick="toggleTorch()" id="torch-btn"><svg class="icon"><use href="#ic-zap" /></svg> Flash</button>
+          <label class="btn btn-sm btn-ghost" style="cursor:pointer;"><svg class="icon"><use href="#ic-camera" /></svg> Photo<input type="file" accept="image/*" capture="environment" onchange="scanBarcodeFromPhoto(event)" hidden /></label>
+          <button class="btn btn-sm btn-ghost" onclick="toggleLoosePicker()"><svg class="icon"><use href="#ic-plus" /></svg> Loose</button>
+        </div>
+      </div>
+
+      <div id="scanner-reader" class="scanner-box" role="region" aria-label="Live barcode scanner preview"></div>
+
+      <!-- Optional Quick Tap / Loose Item Picker -->
+      <div id="loose-picker" class="hidden" style="margin-top:12px;">
+        <input id="scan-input" type="text" placeholder="Search item or scan USB barcode (Enter)..." oninput="renderQuickItems()" onkeydown="handleScanKey(event)" style="margin-bottom:8px;" />
+        <div id="quick-items-list" style="max-height:160px; overflow-y:auto;"></div>
+      </div>
+
+      <!-- Live Bill List -->
+      <div class="bill-header-row">
+        <h3 class="font-gear" style="font-size:1.3rem;">Bill</h3>
+        <span class="muted" id="cart-count">0 items</span>
+      </div>
+      <div id="cart-list" class="scan-bill-list"></div>
+
+      <!-- Sticky Checkout Bar -->
+      <div class="scan-checkout-bar">
+        <div>
+          <div class="muted" style="font-size:0.75rem;">Total</div>
+          <div style="font-size:1.55rem; font-weight:700;" id="cart-total">₹0</div>
+        </div>
+        <button class="btn btn-primary" onclick="openPaymentModal()">
+          <span>Proceed to Pay</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: HISTORY (All Past Bills) -->
+  <section id="tab-history" class="hidden">
+    <div class="card-head-row">
+      <h2 class="font-gear" style="font-size:1.7rem;">Bill History</h2>
+      <button class="btn btn-sm btn-ghost" onclick="openWhatsAppModal()">
+        <svg class="icon"><use href="#ic-send" /></svg>
+        <span>Share Last Bill</span>
+      </button>
+    </div>
+    <div class="frost-card">
+      <div id="history-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PROFILE (Shop Info + UPI ID Settings + Logout) -->
+  <section id="tab-profile" class="hidden">
+    <h2 class="font-gear" style="font-size:1.7rem; margin-bottom:14px;">Shop Profile</h2>
+    <div class="frost-card" style="max-width:520px;">
+      <div class="field">
+        <label>Shop Name</label>
+        <input id="prof-shop" type="text" readonly />
+      </div>
+      <div class="field">
+        <label>Merchant Email</label>
+        <input id="prof-email" type="text" readonly />
+      </div>
+      <div class="field">
+        <label for="prof-upi">Shop UPI ID (QR Payment ke liye)</label>
+        <input id="prof-upi" type="text" placeholder="e.g. sharmakirana@okaxis" />
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button class="btn btn-primary" onclick="saveProfileUpi()">Save UPI ID</button>
+        <button class="btn btn-ghost" onclick="logoutUser()">Logout</button>
+        <button class="btn btn-ghost" style="border-color:#fb7185;color:#fda4af;" onclick="clearWorkspaceData()">Reset Shop Data</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIXED BOTTOM APP NAVBAR (Home, Growth, Scan, History, Profile) -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Shop workspace">
+    <button class="bnav-btn active" data-tab="home" onclick="switchTab('home')">
+      <svg class="icon"><use href="#ic-home" /></svg>
+      <span>Home</span>
+    </button>
+    <button class="bnav-btn" data-tab="growth" onclick="switchTab('growth')">
+      <svg class="icon"><use href="#ic-chart" /></svg>
+      <span>Growth</span>
+    </button>
+    <button class="bnav-btn bnav-scan" data-tab="scan" onclick="switchTab('scan')" aria-label="Scan Barcode">
+      <svg class="icon"><use href="#ic-scan" /></svg>
+      <span>Scan</span>
+    </button>
+    <button class="bnav-btn" data-tab="history" onclick="switchTab('history')">
+      <svg class="icon"><use href="#ic-history" /></svg>
+      <span>History</span>
+    </button>
+    <button class="bnav-btn" data-tab="profile" onclick="switchTab('profile')">
+      <svg class="icon"><use href="#ic-user" /></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+</div>
