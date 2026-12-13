@@ -145,7 +145,8 @@
 
     <div id="pay-step-upi" class="hidden" style="text-align:center;">
       <div class="qr-frame">
-        <img id="upi-qr-img" src="" alt="UPI QR Code" />
+        <div id="upi-qr-loader" class="qr-loader">QR ban raha hai...</div>
+        <img id="upi-qr-img" class="hidden" src="" alt="UPI QR Code" />
       </div>
       <p class="muted" id="upi-id-label" style="margin:10px 0 14px;"></p>
       <button class="btn auth-cta-light" onclick="completePayment('UPI')">

@@ -112,8 +112,37 @@ export function showUpiQr() {
   const upiId = localStorage.getItem('mm_upi_id') || 'munafamitra@upi';
   const shopName = store.user?.shopName || 'Munafa Mitra';
   const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(shopName)}&am=${total}&cu=INR`;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
 
-  document.getElementById('upi-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+  const qrImg = document.getElementById('upi-qr-img');
+  const qrLoader = document.getElementById('upi-qr-loader');
+
+  if (qrImg.src === qrUrl && qrImg.complete && qrImg.naturalWidth > 0) {
+    qrLoader?.classList.add('hidden');
+    qrImg.classList.remove('hidden');
+  } else {
+    if (qrLoader) {
+      qrLoader.textContent = 'QR ban raha hai...';
+      qrLoader.classList.remove('hidden');
+    }
+    qrImg.classList.add('hidden');
+
+    qrImg.onload = () => {
+      qrLoader?.classList.add('hidden');
+      qrImg.classList.remove('hidden');
+    };
+
+    qrImg.onerror = () => {
+      if (qrLoader) {
+        qrLoader.textContent = 'QR load nahi ho paya. Back karke dobara try karein.';
+        qrLoader.classList.remove('hidden');
+      }
+      qrImg.classList.add('hidden');
+    };
+
+    qrImg.src = qrUrl;
+  }
+
   document.getElementById('upi-id-label').textContent = `UPI ID: ${upiId} • Amount: ₹${total}`;
   document.getElementById('pay-step-modes').classList.add('hidden');
   document.getElementById('pay-step-upi').classList.remove('hidden');
