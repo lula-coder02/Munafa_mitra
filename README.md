@@ -18,9 +18,7 @@
 
 <p align="center">ʙᴜɪʟᴛ ꜰᴏʀ <b>ʀᴀᴄᴋ ɪᴛ ᴜᴘ 2026</b> — ʟᴏᴄᴀʟ ʙᴜꜱɪɴᴇꜱꜱ & ᴄᴏᴍᴍᴇʀᴄᴇ, ᴡɪᴛʜ <b>OxCode</b> ᴀꜱ ᴀɪ ᴄᴏᴅɪɴɢ ᴘᴀʀᴛɴᴇʀ</p>
 
-<!-- Live link milne par ye line uncomment karo:
-<p align="center"><b><a href="LIVE_LINK_YAHAN_DALO">ʟɪᴠᴇ ᴅᴇᴍᴏ</a></b></p>
--->
+<p align="center"><b><a href="https://munafa-mitra.onrender.com">ʟɪᴠᴇ ᴅᴇᴍᴏ</a></b></p>
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
