@@ -301,8 +301,8 @@ export function openReceiptModal(bill) {
   if (!bill) return;
   document.getElementById('receipt-print-area').innerHTML = buildReceiptHtml(bill);
   document.getElementById('receipt-modal').classList.add('open');
-  // Pre-build PDF so Share Sheet triggers instantly on tap
-  buildReceiptPdfFileSync(bill);
+  // Pre-build PDF in the background so Share Sheet triggers instantly on tap
+  setTimeout(() => buildReceiptPdfFileSync(bill), 200);
 }
 
 export function closeReceiptModal() {
@@ -366,7 +366,6 @@ export async function completePayment(mode) {
   document.getElementById('pay-cust-name').value = '';
   closePaymentModal();
 
-  await saveWorkspace();
   renderAll();
 
   if (mode === 'UPI' || mode === 'CASH') {
@@ -377,6 +376,9 @@ export async function completePayment(mode) {
   }
 
   openReceiptModal(bill);
+
+  // Background sync — never blocks the receipt modal or the success voice
+  saveWorkspace().catch(() => showToast('Sync delayed — will retry on next save.'));
 }
 
 function getReceiptText() {
