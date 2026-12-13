@@ -58,6 +58,7 @@
 .contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .contact-card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #ffffff; text-decoration: none; transition: 0.18s ease; }
 .contact-card:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.12); }
+.contact-card .icon { width: 22px; height: 22px; }
 
 .site-footer {
   display: flex;
